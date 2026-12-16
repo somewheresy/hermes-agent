@@ -134,6 +134,11 @@ export const SETTINGS_MANIFEST = {
       ['resume', 'reopen', 'launch', 'startup', 'last chat', 'session'],
       'resumeLastSession'
     ),
+    streamerMode: appearanceSetting(
+      'general',
+      ['streamer', 'stream', 'streaming', 'privacy', 'hide', 'redact', 'screen share', 'email', 'ip', 'billing', 'keys'],
+      'streamerMode'
+    ),
     // The overview's one switch answers both rows; its words are search terms for either.
     tips: appearanceSetting(
       'general',

@@ -1621,6 +1621,8 @@ slash:
     description: "컨텍스트/모델 상태 표시줄 전환"
   timestamps:
     description: "메시지와 /history의 [HH:MM] 타임스탬프 전환"
+  streamer:
+    description: "스트리머 모드 전환 (화면의 이메일, IP, 결제 정보, 키 숨기기)"
   diff:
     description: "작업 디렉터리의 git 변경 사항 표시"
   verbose:
@@ -3169,6 +3171,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "메시지 타임스탬프"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "스트리머 모드"
     update:
       managed_action: "Hermes Agent 업데이트"
       choice_update: "지금 업데이트"

@@ -40,6 +40,13 @@ def test_timestamps_persists_display_timestamps(config_home):
     assert _set("timestamps", "off")["result"] == {"key": "timestamps", "value": "off"}
     assert yaml.safe_load(config_home.read_text())["display"]["timestamps"] is False
 
+def test_streamer_persists_display_streamer_mode(config_home):
+    """Ink's /streamer writes the key the classic CLI and desktop read."""
+    assert _set("streamer", "on")["result"] == {"key": "streamer", "value": "on"}
+    assert yaml.safe_load(config_home.read_text())["display"]["streamer_mode"] is True
+    assert _set("streamer", "")["result"] == {"key": "streamer", "value": "off"}
+    assert yaml.safe_load(config_home.read_text())["display"]["streamer_mode"] is False
+
 def test_a_non_boolean_is_refused_rather_than_written(config_home):
     answer = _set("display.in_app_tips", "sometimes")
 

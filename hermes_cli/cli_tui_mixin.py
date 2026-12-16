@@ -17,6 +17,7 @@ import time
 
 from agent.i18n import t
 from agent.interrupt_compat import request_hard_interrupt
+from agent.streamer_mask import MASK_CHAR, find_sensitive_spans
 from hermes_cli.cli_modal_mixin import (
     CONNECTION_MAX_LAUNCH_ROWS,
     connection_page_launch,
@@ -50,6 +51,7 @@ from hermes_cli.cli_enter_burst import RAPID_INPUT_ENTER_WINDOW_S as _RAPID_INPU
 from hermes_cli.cli_footer_split import FooterSplit
 from hermes_cli.cli_modal_mixin import ClarifyLine
 from hermes_cli.cli_panel import _Panel
+from hermes_cli.cli_render import streamer_mode_enabled
 from hermes_cli.cli_tui.inline_commands import enter_inline_command
 from hermes_cli.cli_tui_wrap import _prefix_wrapped_rows, _wrap_rows
 from hermes_cli.gateway_connection import stop_newest_wait
@@ -2241,6 +2243,26 @@ class CLITuiMixin:
                              or bool(cli_ref._secret_state)
                              or (bool(cli_ref._connection_state)
                                  and cli_ref._connection_active_field_is_secret()))))
+
+        class _StreamerMaskProcessor(Processor):
+            """Streamer Mode: mask credentials, emails and other sensitive values while they sit
+            in the input line (a pasted key is on screen before it is ever sent). Length-
+            preserving, so cursor positions map one-to-one."""
+            def apply_transformation(self, ti):
+                text = "".join(frag[1] for frag in ti.fragments)
+                spans = find_sensitive_spans(text)
+                if not spans:
+                    return Transformation(fragments=ti.fragments)
+                hidden = {i for start, end in spans for i in range(start, end) if not text[i].isspace()}
+                out, pos = [], 0
+                for frag in ti.fragments:
+                    chunk = "".join(MASK_CHAR if pos + i in hidden else ch for i, ch in enumerate(frag[1]))
+                    out.append((frag[0], chunk, *frag[2:]))
+                    pos += len(frag[1])
+                return Transformation(fragments=out)
+
+        input_area.control.input_processors.append(ConditionalProcessor(
+            _StreamerMaskProcessor(), filter=Condition(streamer_mode_enabled)))
 
         class _PlaceholderProcessor(Processor):
             """Render grayed-out placeholder text inside the input when empty."""

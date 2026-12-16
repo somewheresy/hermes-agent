@@ -1621,6 +1621,8 @@ slash:
     description: "Переключить строку состояния контекста/модели"
   timestamps:
     description: "Переключить отметки времени [HH:MM] у сообщений и в /history"
+  streamer:
+    description: "Переключить режим стримера (скрывать почту, IP, оплату и ключи на экране)"
   diff:
     description: "Показать изменения git в рабочем каталоге"
   verbose:
@@ -3169,6 +3171,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "Метки времени сообщений"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "Режим стримера"
     update:
       managed_action: "обновить Hermes Agent"
       choice_update: "Обновить сейчас"

@@ -388,6 +388,9 @@ export interface UiState {
   // the default set).
   statusBarFields: null | ReadonlySet<string>
   streaming: boolean
+  // `display.streamer_mode` — mask emails, IPs, card details and credentials in every
+  // rendered string (shared with the classic CLI and desktop).
+  streamerMode: boolean
   theme: Theme
   // `display.timestamps` — dim [HH:MM] labels on user/assistant transcript
   // rows, the same config key the classic CLI honors (#41531).

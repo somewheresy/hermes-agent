@@ -47,5 +47,8 @@ export const esDesktopCommands = {
   timestampsOn:
     'Marcas de tiempo: activadas (esta ventana; configura display.timestamps en config.yaml para conservarlo)',
   timestampsOff:
-    'Marcas de tiempo: desactivadas (esta ventana; configura display.timestamps en config.yaml para conservarlo)'
+    'Marcas de tiempo: desactivadas (esta ventana; configura display.timestamps en config.yaml para conservarlo)',
+  streamerUsage: 'uso: /streamer [on|off|status]',
+  streamerOn: 'Modo streamer: activado',
+  streamerOff: 'Modo streamer: desactivado'
 }

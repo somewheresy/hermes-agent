@@ -168,6 +168,8 @@ export interface ConfigDisplayConfig {
    *  Raw YAML: callers must runtime-validate entries. */
   status_bar?: { fields?: unknown }
   streaming?: boolean
+  /** Streamer Mode: mask emails, IPs, card details and credentials on screen. */
+  streamer_mode?: boolean
   thinking_mode?: string
   /** Show [HH:MM] timestamps on transcript rows — same key the classic CLI
    *  honors on its user/assistant labels (#41531). */

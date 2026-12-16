@@ -1621,6 +1621,8 @@ slash:
     description: "Kontext-/Modell-Statusleiste umschalten"
   timestamps:
     description: "[HH:MM]-Zeitstempel bei Nachrichten und /history umschalten"
+  streamer:
+    description: "Streamer-Modus umschalten (E-Mails, IPs, Abrechnung und Schlüssel auf dem Bildschirm ausblenden)"
   diff:
     description: "Git-Änderungen im Arbeitsverzeichnis anzeigen"
   verbose:
@@ -3169,6 +3171,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "Nachrichten-Zeitstempel"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "Streamer-Modus"
     update:
       managed_action: "Hermes Agent aktualisieren"
       choice_update: "Jetzt aktualisieren"

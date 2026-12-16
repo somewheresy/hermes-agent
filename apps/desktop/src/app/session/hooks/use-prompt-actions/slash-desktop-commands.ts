@@ -5,6 +5,7 @@ import { openCommandPalette } from '@/store/command-palette'
 import { $displayTimestamps, setDisplayTimestampsWindowOverride } from '@/store/display-timestamps'
 import { runExportProfileFlow, runImportProfileFlow } from '@/store/profile-share'
 import { $connection } from '@/store/session'
+import { $streamerMode, setStreamerMode } from '@/store/streamer-mode'
 import type { SessionMessage } from '@/types/hermes'
 
 import type { ClientSessionState } from '../../../types'
@@ -511,6 +512,23 @@ export function desktopReadCommandHandlers<C extends { arg: string }>(env: Deskt
         const out = await env.withSlashOutput(ctx)
         out?.render(next ? copy().timestampsOn : copy().timestampsOff)
       }
+    },
+    // Saved, unlike /timestamps: a stream must not unmask because a window reopened.
+    streamer: async (ctx: C) => {
+      const word = ctx.arg.trim().toLowerCase()
+      const current = $streamerMode.get()
+
+      if (word && !['on', 'off', 'toggle', 'status'].includes(word)) {
+        const out = await env.withSlashOutput(ctx)
+
+        return out?.render(copy().streamerUsage)
+      }
+
+      const next = word === 'on' ? true : word === 'off' ? false : word === 'status' ? current : !current
+
+      setStreamerMode(next)
+      const out = await env.withSlashOutput(ctx)
+      out?.render(next ? copy().streamerOn : copy().streamerOff)
     },
     palette: async () => {
       openCommandPalette()

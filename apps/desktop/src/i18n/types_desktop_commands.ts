@@ -40,4 +40,7 @@ export interface DesktopCommandNotices {
   timestampsUsage: string
   timestampsOn: string
   timestampsOff: string
+  streamerUsage: string
+  streamerOn: string
+  streamerOff: string
 }

@@ -846,10 +846,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "background_process_notifications": "concise",
         "streaming": False,
         "timestamps": False,      # message timestamps (CLI labels, TUI rows, desktop transcript)
+        "streamer_mode": False,   # hide emails, IPs, cards, keys on screen (CLI/TUI/desktop); display-only
         "timestamp_format": "%H:%M",  # strftime format, e.g. "%b-%d %H:%M"
         "final_response_markdown": "strip",  # render | strip | raw
-        # Preserve recent classic-CLI output across Ctrl+L, /redraw and resize clears; disable if an
-        # emulator misbehaves with replayed scrollback.
+        # Keep recent classic-CLI output across Ctrl+L, /redraw and resize clears (off: emulator mangles replay).
         "persistent_output": True,
         "persistent_output_max_lines": 200,
         # Also clear terminal scrollback on classic-CLI full redraw/resize recovery; enable when a

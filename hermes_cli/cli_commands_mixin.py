@@ -1681,7 +1681,7 @@ class CLICommandsMixin(CLICommandsSessionToolsMixin, CLIHandoffMixin):
             with suppress(Exception):
                 _cp(_dim_line(line))
 
-    # ---- persisted display toggles: /approvals, /footer, /timestamps ----------------------
+    # ---- persisted display toggles: /approvals, /footer, /timestamps, /streamer -----------
     def _handle_approvals_command(self, cmd_original: str) -> None:
         """Show or persist the profile-wide dangerous-command approval mode."""
         from hermes_cli.approval_mode import run_approval_mode_command
@@ -1730,6 +1730,19 @@ class CLICommandsMixin(CLICommandsSessionToolsMixin, CLIHandoffMixin):
         self._toggle_setting(
             arg, current, usage=_t("timestamps.usage"), status_line="",
             config_key="display.timestamps", label=_t("timestamps.label"), failed="timestamps")
+
+    def _handle_streamer_command(self, cmd_original: str) -> None:
+        """Toggle or inspect ``display.streamer_mode`` (``/streamer [on|off|status]``). Applies at
+        once: later paints and the input line are masked; earlier scrollback is left as painted."""
+        from hermes_cli.cli_render import set_streamer_mode, streamer_mode_enabled
+        arg = _command_arg(cmd_original, lower=True)
+        current = streamer_mode_enabled()
+        new_state = _toggle_target(arg, current)
+        if isinstance(new_state, bool):
+            set_streamer_mode(new_state)
+        self._toggle_setting(
+            arg, current, usage=_t("streamer.usage"), status_line="",
+            config_key="display.streamer_mode", label=_t("streamer.label"), failed="streamer_mode")
 
     # ---- model-behaviour settings: /reasoning, /busy, /indicator, /fast -------------------
     def _handle_reasoning_command(self, cmd: str):

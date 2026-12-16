@@ -1861,6 +1861,8 @@ slash:
     description: "Afficher/masquer la barre d'état contexte/modèle"
   timestamps:
     description: "Afficher/masquer les horodatages [HH:MM] sur les messages et /history"
+  streamer:
+    description: "Activer ou désactiver le mode streamer (masque e-mails, IP, facturation et clés à l'écran)"
   diff:
     description: "Afficher les modifications git du répertoire de travail"
   verbose:
@@ -3464,6 +3466,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "Horodatage des messages"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "Mode streamer"
     update:
       managed_action: "mettre à jour Hermes Agent"
       choice_update: "Mettre à jour maintenant"

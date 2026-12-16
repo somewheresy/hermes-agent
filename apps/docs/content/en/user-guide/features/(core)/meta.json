@@ -15,6 +15,7 @@
     "../mixture-of-agents",
     "../personality",
     "../skins",
+    "../streamer-mode",
     "../language-packs",
     "../plugins",
     "../built-in-plugins",

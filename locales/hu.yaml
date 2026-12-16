@@ -1638,6 +1638,8 @@ slash:
     description: "A kontextus/modell állapotsor be-/kikapcsolása"
   timestamps:
     description: "[HH:MM] időbélyegek be-/kikapcsolása az üzeneteken és a /history kimenetén"
+  streamer:
+    description: "Streamer mód be/ki (e-mailek, IP-címek, számlázás és kulcsok elrejtése a képernyőn)"
   diff:
     description: "Git változások megjelenítése a munkakönyvtárban"
   verbose:
@@ -3186,6 +3188,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "Üzenet-időbélyegek"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "Streamer mód"
     update:
       managed_action: "a Hermes Agent frissítése"
       choice_update: "Frissítés most"

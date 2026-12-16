@@ -488,6 +488,10 @@ def _toggle_setters() -> dict:
         # Ink's /timestamps: the classic CLI's display.timestamps (the shared owner's setter too).
         "timestamps": (_word, "display.timestamps", _BOOL_WORDS,
                        lambda: not bool(_display_cfg().get("timestamps", False)), on_off),
+        # /streamer: display.streamer_mode, read by every surface that paints (CLI, Ink, desktop).
+        # Both names are server.py globals bound at install (bind_module), as for "timestamps".
+        "streamer": (_word, "display.streamer_mode", _BOOL_WORDS,  # ty: ignore[unresolved-reference]
+                     lambda: not bool(_display_cfg().get("streamer_mode", False)), on_off),  # ty: ignore[unresolved-reference]
         "statusbar": (_word, "display.tui_statusbar", {"on": "top", **{m: m for m in _STATUSBAR_MODES}},
                       lambda: "top" if _coerce_statusbar(_display_cfg().get("tui_statusbar", "top")) == "off" else "off",
                       lambda v: v),
@@ -573,7 +577,8 @@ _CONFIG_SETTERS = {
     "model": _set_model, "fast": _set_fast, "busy": _set_busy, "verbose": _set_verbose, "focus": _set_focus,
     "approval_mode": _set_approval_mode, "approvals.mode": _set_word, "yolo": _set_yolo,
     "reasoning": _set_reasoning, "details_mode": _set_word, "thinking_mode": _set_word,
-    "density": _set_toggle, "battery": _set_toggle, "timestamps": _set_toggle, "theme": _set_word,
+    "density": _set_toggle, "battery": _set_toggle, "timestamps": _set_toggle, "streamer": _set_toggle,
+    "theme": _set_word,
     "statusbar": _set_toggle, "mouse": _set_toggle, "indicator": _set_word, "voice.voice_chat_mode": _set_word,
     "cwd": _set_cwd, "terminal.cwd": _set_cwd, "workdir": _set_cwd,
     "prompt": _set_prompt, "personality": _set_personality, "skin": _set_skin, "daybreak": _set_daybreak}

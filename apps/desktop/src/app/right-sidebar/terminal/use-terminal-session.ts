@@ -10,6 +10,7 @@ import { triggerHaptic } from '@/lib/haptics'
 import { isComposerChord } from '@/lib/keybinds/chords'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $previewTarget } from '@/store/preview'
+import { forTerminal } from '@/store/streamer-mode'
 import { useTheme } from '@/themes/context'
 
 import { $terminalInjection, $terminalTakeover } from '../store'
@@ -342,7 +343,8 @@ export function useTerminalSession({
         const text = stripBootGap(data)
 
         if (text !== null) {
-          term.write(text, snapshots.schedule)
+          // The terminal paints to a canvas the DOM overlay cannot reach.
+          term.write(forTerminal(text), snapshots.schedule)
         }
       }
     })

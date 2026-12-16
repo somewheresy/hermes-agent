@@ -1621,6 +1621,8 @@ slash:
     description: "切換上下文／模型狀態列"
   timestamps:
     description: "切換訊息與 /history 的 [HH:MM] 時間戳記"
+  streamer:
+    description: "切換直播模式（隱藏螢幕上的電子郵件、IP、帳單與金鑰）"
   diff:
     description: "顯示工作目錄中的 git 變更"
   verbose:
@@ -3169,6 +3171,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "訊息時間戳記"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "直播模式"
     update:
       managed_action: "更新 Hermes Agent"
       choice_update: "立即更新"

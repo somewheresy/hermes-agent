@@ -380,6 +380,7 @@ export const applyDisplay = (
     statusBar: normalizeStatusBar(d.tui_statusbar),
     statusBarFields: normalizeStatusBarFields(d.status_bar?.fields),
     streaming: d.streaming !== false,
+    streamerMode: d.streamer_mode === true,
     // The SAME key that stamps [HH:MM] on classic-CLI labels (#41531) —
     // no separate TUI knob.
     timestamps: d.timestamps === true

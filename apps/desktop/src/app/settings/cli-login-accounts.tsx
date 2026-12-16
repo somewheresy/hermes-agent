@@ -121,7 +121,7 @@ export function CliLoginAccounts({ hideWhenEmpty = false, profile, provider }: C
   }
 
   return (
-    <div className="grid gap-1.5 pb-2.5" data-slot="cli-login-accounts">
+    <div className="grid gap-1.5 pb-2.5" data-slot="cli-login-accounts" data-streamer-sensitive="">
       {accounts.length > 0 ? (
         <>
           <p className="text-[0.68rem] leading-4 text-muted-foreground/80">

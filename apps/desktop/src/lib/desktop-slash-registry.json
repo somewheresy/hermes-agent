@@ -86,6 +86,8 @@
   "/statusbar": "terminal",
   "/steer": null,
   "/stop": null,
+  "/stream": null,
+  "/streamer": null,
   "/suggest": null,
   "/suggestions": null,
   "/tasks": null,

@@ -16,10 +16,20 @@ export const SettingsBreadcrumbContext = createContext(false)
 
 // `bare` drops the page gutters + tall bottom pad for embedding in a tighter
 // surface (e.g. the boot-failure recovery card owns its own padding).
-export function SettingsContent({ children, bare = false }: { children: ReactNode; bare?: boolean }) {
+interface SettingsContentProps {
+  bare?: boolean
+  children: ReactNode
+  /** Every value on the page is private (billing, sign-ins): Streamer Mode blurs the page body. */
+  sensitive?: boolean
+}
+
+export function SettingsContent({ children, bare = false, sensitive = false }: SettingsContentProps) {
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden" data-slot={bare ? undefined : 'settings-content'}>
-      <div className={cn('min-h-0 flex-1 overflow-y-auto', bare ? 'px-5 pb-6' : cn('pb-20', PAGE_INSET_X))}>
+      <div
+        className={cn('min-h-0 flex-1 overflow-y-auto', bare ? 'px-5 pb-6' : cn('pb-20', PAGE_INSET_X))}
+        data-streamer-sensitive={sensitive ? '' : undefined}
+      >
         {children}
       </div>
     </section>

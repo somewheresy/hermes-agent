@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { logForDebugging } from '../utils/debug.js'
 
+import { type DisplayMask, setDisplayMaskState } from './display-mask.js'
 import type { FrameEvent } from './frame.js'
 import Ink, { type Options as InkOptions } from './ink.js'
 import instances from './instances.js'
@@ -87,6 +88,13 @@ export type Root = {
   render: (node: ReactNode) => void
   unmount: () => void
   waitUntilExit: () => Promise<void>
+}
+
+/** Install (or clear, with null) the display mask and repaint every mounted instance with it: a
+ *  forced redraw drops the previous screen, so no node blits cells painted under the old mask. */
+export const setDisplayMask = (mask: DisplayMask | null): void => {
+  setDisplayMaskState(mask)
+  instances.forEach(instance => instance.forceRedraw())
 }
 
 export const forceRedraw = (stdout: NodeJS.WriteStream = process.stdout): boolean => {

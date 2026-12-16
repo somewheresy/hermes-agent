@@ -44,5 +44,8 @@ export const enDesktopCommands: DesktopCommandNotices = {
     '/import installs a profile on the gateway host, which is not this machine. Run `hermes profile import <archive>` on that host.',
   timestampsUsage: 'usage: /timestamps [on|off|status]',
   timestampsOn: 'Timestamps: on (this window; set display.timestamps in config.yaml to keep it)',
-  timestampsOff: 'Timestamps: off (this window; set display.timestamps in config.yaml to keep it)'
+  timestampsOff: 'Timestamps: off (this window; set display.timestamps in config.yaml to keep it)',
+  streamerUsage: 'usage: /streamer [on|off|status]',
+  streamerOn: 'Streamer Mode: on',
+  streamerOff: 'Streamer Mode: off'
 }

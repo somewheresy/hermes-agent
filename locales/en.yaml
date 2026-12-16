@@ -1688,6 +1688,8 @@ slash:
     description: "Toggle the context/model status bar"
   timestamps:
     description: "Toggle [HH:MM] timestamps on messages and /history"
+  streamer:
+    description: "Toggle Streamer Mode (hide emails, IPs, billing and keys on screen)"
   diff:
     description: "Show git changes in the working directory"
   verbose:
@@ -3265,6 +3267,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "Message timestamps"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "Streamer Mode"
     update:
       managed_action: "update Hermes Agent"
       choice_update: "Update Now"

@@ -1,3 +1,4 @@
+import { getDisplayMask } from './display-mask.js'
 import type { DOMElement } from './dom.js'
 import type { TextStyles } from './styles.js'
 
@@ -167,7 +168,33 @@ const stripSegments = (segments: StyledSegment[]) => {
  * This allows structured styling without relying on ANSI string transforms.
  */
 export const squashTextNodesToSegments = (node: DOMElement, inheritedStyles: TextStyles = {}): StyledSegment[] =>
-  stripSegments(collectSegments(node, inheritedStyles, undefined, []))
+  maskSegments(stripSegments(collectSegments(node, inheritedStyles, undefined, [])))
+
+// The display mask sees the joined run (a value split across styled fragments is still one
+// value) and is length-preserving, so each segment takes back its own slice.
+const maskSegments = (segments: StyledSegment[]): StyledSegment[] => {
+  const mask = getDisplayMask()
+
+  if (!mask || segments.length === 0) {
+    return segments
+  }
+
+  const joined = segments.map(s => s.text).join('')
+  const masked = mask.text(joined)
+
+  if (masked === joined) {
+    return segments
+  }
+
+  let pos = 0
+
+  return segments.map(segment => {
+    const text = masked.slice(pos, pos + segment.text.length)
+    pos += segment.text.length
+
+    return { ...segment, text }
+  })
+}
 
 /**
  * Squash text nodes into a plain string (without styles).

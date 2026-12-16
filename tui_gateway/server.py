@@ -1233,9 +1233,11 @@ def _write_config_keys(updates: dict) -> None:
 _STATUSBAR_MODES = frozenset({"off", "top", "bottom"})
 _APPROVAL_MODES = frozenset({"manual", "smart", "off"})
 
-# Appearance switches the renderer owns but the AGENT must see (each gates a tool's `check_fn`). `config.set`
-# answers 4002 for unlisted keys — a mirrored switch missing here writes nothing and its tool stays dark.
-_DISPLAY_TOGGLE_KEYS = frozenset({"display.message_reactions", "display.in_app_tips", "display.in_app_tours"})
+# Appearance switches the renderer owns but another reader must see: the agent (reactions, tips and
+# tours each gate a tool's `check_fn`) or the other surfaces (streamer_mode masks the CLI and TUI too).
+# `config.set` answers 4002 for unlisted keys — a mirrored switch missing here writes nothing.
+_DISPLAY_TOGGLE_KEYS = frozenset({"display.message_reactions", "display.in_app_tips", "display.in_app_tours",
+                                  "display.streamer_mode"})
 _BOOL_WORDS = {
     "1": True, "on": True, "true": True, "yes": True, "0": False, "off": False, "false": False, "no": False,
 }

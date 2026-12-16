@@ -1214,6 +1214,9 @@ export const deOverrides = {
       resumeLastSessionTitle: 'Letzten Chat beim Start wieder öffnen',
       resumeLastSessionDesc:
         'Wenn aktiviert, öffnet die App beim Kaltstart Ihren letzten Chat wieder. Schalten Sie es aus, um immer mit einem frischen Chat zu starten.',
+      streamerModeTitle: "Streamer-Modus",
+      streamerModeDesc:
+        "Blendet E-Mails, IP-Adressen, Abrechnung, Anmeldungen und Schlüssel überall aus, auch in den Chat eingefügte Schlüssel. Nur die Anzeige: Hermes sieht weiterhin die echten Werte.",
       product: 'Produkt',
       productDesc: 'Menschlich verständliche Tool-Aktivität mit knappen Zusammenfassungen.',
       technical: 'Technisch',
@@ -4243,6 +4246,7 @@ export const deOverrides = {
       '/profile': 'Aktives Hermes-Profil wechseln',
       '/personality': 'Eine vordefinierte Persönlichkeit festlegen',
       '/timestamps': '[HH:MM]-Zeitstempel bei Nachrichten und /history umschalten',
+      '/streamer': 'Streamer-Modus: E-Mails, IPs, Abrechnung und Schlüssel auf dem Bildschirm ausblenden [on|off|status]',
       '/diff': 'Git-Änderungen im Arbeitsverzeichnis anzeigen',
       '/yolo': 'YOLO umschalten – gefährliche Befehle automatisch genehmigen',
       '/approvals': 'Dauerhaften Genehmigungsmodus für gefährliche Befehle anzeigen oder festlegen',

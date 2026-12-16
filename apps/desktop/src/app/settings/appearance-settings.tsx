@@ -37,6 +37,7 @@ import { $reactionsEnabled, setReactionsEnabled } from '@/store/reactions-enable
 import { $reasoningCollapsedByDefault, setReasoningCollapsedByDefault } from '@/store/reasoning-disclosure'
 import { $sessionListDensity, type SessionListDensity, setSessionListDensity } from '@/store/session-list-density'
 import { usePortalShell } from '@/store/shell-variant'
+import { $streamerMode, setStreamerMode } from '@/store/streamer-mode'
 import { $tabStripDefault, setTabStripDefault, type TabStripDefault } from '@/store/tabstrip-prefs'
 import { $textDirection, setTextDirection, TEXT_DIRECTIONS, type TextDirection } from '@/store/text-direction'
 import { $hideThreadTimeline, setHideThreadTimeline } from '@/store/thread-timeline'
@@ -1244,6 +1245,22 @@ function ComposerPopoutRow() {
   )
 }
 
+function StreamerModeRow() {
+  const { t } = useI18n()
+  const a = t.settings.appearance
+  const streamerMode = useStore($streamerMode)
+
+  return (
+    <ToggleRow
+      checked={streamerMode}
+      description={a.streamerModeDesc}
+      id={settingElementId(ids.streamerMode)}
+      label={a.streamerModeTitle}
+      onChange={setStreamerMode}
+    />
+  )
+}
+
 function ReactionsRow({ copy }: RowProps) {
   const { t } = useI18n()
   const a = t.settings.appearance
@@ -1365,6 +1382,7 @@ function AppearanceBehaviorSettings({ subpage }: AppearanceSettingsProps) {
       {show('window-layout') && <FileBrowserRow />}
       {show('window-layout') && <ComposerPopoutRow />}
       {show('general') && <ResumeLastSessionSetting />}
+      {show('general') && <StreamerModeRow />}
       {show('chat-display') && <ReactionsRow />}
       {show('general') && <TipsRow />}
       {show('general') && <ToursRow />}
@@ -1432,6 +1450,7 @@ export function AppearanceAdvancedSettings() {
         <FileBrowserRow />
         <ComposerPopoutRow />
         <ResumeLastSessionSetting />
+        <StreamerModeRow />
         {/* Tips and tours: the overview's one "Tips & guided tours" switch, with the tip reset. */}
         <div id={settingElementId(ids.pet)}>
           <PetSettings />

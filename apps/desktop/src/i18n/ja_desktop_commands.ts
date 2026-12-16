@@ -45,5 +45,8 @@ export const jaDesktopCommands = {
     '/import はゲートウェイのホストにプロファイルをインストールしますが、そのホストはこのコンピューターではありません。そのホストで `hermes profile import <archive>` を実行してください。',
   timestampsUsage: '使い方: /timestamps [on|off|status]',
   timestampsOn: 'タイムスタンプ: オン（このウィンドウのみ。維持するには config.yaml で display.timestamps を設定）',
-  timestampsOff: 'タイムスタンプ: オフ（このウィンドウのみ。維持するには config.yaml で display.timestamps を設定）'
+  timestampsOff: 'タイムスタンプ: オフ（このウィンドウのみ。維持するには config.yaml で display.timestamps を設定）',
+  streamerUsage: '使い方: /streamer [on|off|status]',
+  streamerOn: '配信者モード: オン',
+  streamerOff: '配信者モード: オフ'
 }

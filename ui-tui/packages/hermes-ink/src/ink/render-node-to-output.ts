@@ -1,6 +1,7 @@
 import indentString from 'indent-string'
 
 import { applyTextStyles } from './colorize.js'
+import { paintedRawText } from './display-mask.js'
 import type { DOMElement } from './dom.js'
 import getMaxWidth from './get-max-width.js'
 import type { Rectangle } from './layout/geometry.js'
@@ -646,7 +647,7 @@ function renderNodeToOutput(
       // Pre-rendered ANSI content. The producer already wrapped to width and
       // emitted terminal-ready escape codes. Skip squash, measure, wrap, and
       // style re-application — output.write() parses ANSI directly into cells.
-      const text = node.attributes['rawText'] as string
+      const text = paintedRawText(node.attributes['rawText'] as string | undefined)
 
       if (text) {
         output.write(x, y, text)

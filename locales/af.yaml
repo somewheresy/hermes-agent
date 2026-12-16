@@ -1621,6 +1621,8 @@ slash:
     description: "Wissel die konteks-/modelstatusbalk"
   timestamps:
     description: "Wissel [HH:MM]-tydstempels op boodskappe en /history"
+  streamer:
+    description: "Wissel stroommodus (versteek e-posse, IP's, rekeninge en sleutels op die skerm)"
   diff:
     description: "Wys git-veranderinge in die werkgids"
   verbose:
@@ -3169,6 +3171,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "Boodskap-tydstempels"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "Stroommodus"
     update:
       managed_action: "Hermes Agent opdateer"
       choice_update: "Dateer Nou Op"

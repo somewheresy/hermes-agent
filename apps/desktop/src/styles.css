@@ -4531,3 +4531,21 @@ html[data-hermes-desktop-host='browser'] [data-remote-screen-cursor] {
   background: none;
   color: var(--err-ink);
 }
+
+/* Streamer Mode (lib/streamer-overlay.ts): sensitive spans paint as a solid bar; form fields
+   holding a sensitive value and whole sensitive surfaces (billing, sign-ins, keys) blur. */
+::highlight(hermes-streamer) {
+  color: transparent;
+  background-color: var(--color-foreground);
+  text-decoration: none;
+  text-shadow: none;
+}
+
+:root[data-streamer-mode] [data-streamer-sensitive],
+:root[data-streamer-mode] [data-streamer-conceal] {
+  filter: blur(7px);
+}
+
+:root[data-streamer-mode] [data-streamer-sensitive] {
+  user-select: none;
+}

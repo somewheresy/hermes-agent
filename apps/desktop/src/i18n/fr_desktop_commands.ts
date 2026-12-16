@@ -46,5 +46,8 @@ export const frDesktopCommands = {
   timestampsUsage: 'utilisation : /timestamps [on|off|status]',
   timestampsOn: 'Horodatage : activé (cette fenêtre ; définissez display.timestamps dans config.yaml pour le garder)',
   timestampsOff:
-    'Horodatage : désactivé (cette fenêtre ; définissez display.timestamps dans config.yaml pour le garder)'
+    'Horodatage : désactivé (cette fenêtre ; définissez display.timestamps dans config.yaml pour le garder)',
+  streamerUsage: 'utilisation : /streamer [on|off|status]',
+  streamerOn: 'Mode streamer : activé',
+  streamerOff: 'Mode streamer : désactivé'
 }

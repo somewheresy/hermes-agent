@@ -43,5 +43,8 @@ export const arDesktopCommands = {
     'يثبّت /import ملفًا شخصيًا على مضيف البوابة، وهو ليس هذا الجهاز. شغّل `hermes profile import <archive>` على ذلك المضيف.',
   timestampsUsage: 'الاستخدام: /timestamps [on|off|status]',
   timestampsOn: 'الطوابع الزمنية: مفعّلة (هذه النافذة فقط؛ اضبط display.timestamps في config.yaml للاحتفاظ بها)',
-  timestampsOff: 'الطوابع الزمنية: معطّلة (هذه النافذة فقط؛ اضبط display.timestamps في config.yaml للاحتفاظ بها)'
+  timestampsOff: 'الطوابع الزمنية: معطّلة (هذه النافذة فقط؛ اضبط display.timestamps في config.yaml للاحتفاظ بها)',
+  streamerUsage: 'الاستخدام: /streamer [on|off|status]',
+  streamerOn: 'وضع البث: مفعّل',
+  streamerOff: 'وضع البث: متوقف'
 }

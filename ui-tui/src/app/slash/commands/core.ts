@@ -347,6 +347,32 @@ export const coreCommands: SlashCommand[] = [
   },
 
   {
+    aliases: ['stream'],
+    help: 'Streamer Mode: hide emails, IPs, billing details and keys on screen [on|off|status]',
+    name: 'streamer',
+    run: (arg, ctx) => {
+      const mode = arg.trim().toLowerCase()
+      const current = ctx.ui.streamerMode
+
+      if (mode === 'status') {
+        return ctx.transcript.sys(`streamer mode ${current ? 'on' : 'off'}`)
+      }
+
+      const next = flagFromArg(mode, current)
+
+      if (next === null) {
+        return ctx.transcript.sys('usage: /streamer [on|off|status]')
+      }
+
+      patchUiState({ streamerMode: next })
+      ctx.transcript.sys(`streamer mode ${next ? 'on' : 'off'}`)
+      ctx.gateway.gw
+        .request<ConfigSetResponse>('config.set', { key: 'streamer', value: next ? 'on' : 'off' })
+        .catch(ctx.guardedErr)
+    }
+  },
+
+  {
     help: 'show the presentation settings the gateway serves for this profile',
     name: 'config',
     run: (_arg, ctx, cmd) => {

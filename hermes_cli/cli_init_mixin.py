@@ -176,6 +176,8 @@ class CLIInitMixin:
 
         self.streaming_enabled = display.get("streaming", False)
         self.show_timestamps = display.get("timestamps", False)
+        from hermes_cli.cli_render import set_streamer_mode
+        set_streamer_mode(bool(display.get("streamer_mode", False)))
         self.timestamp_format = display.get("timestamp_format", "%H:%M")
         _frm = str(display.get("final_response_markdown", "strip")).strip().lower()
         self.final_response_markdown = _frm if _frm in {"render", "strip", "raw"} else "strip"

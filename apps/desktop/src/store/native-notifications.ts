@@ -20,6 +20,7 @@ import {
 import { isSessionGone, isSessionGoneForBackgroundPolling, markSessionGone } from './runtime-gone'
 import { $activeSessionId, ownerLookupSessionRows, sessionMatchesStoredId } from './session'
 import { storedSessionIdForRuntimeId } from './session-states'
+import { forScreen } from './streamer-mode'
 
 export type { HermesOpenTarget }
 
@@ -380,7 +381,8 @@ export function dispatchNativeNotification(input: NativeNotificationInput): bool
   void window.hermesDesktop?.notify({
     actions: input.actions,
     activate: input.activate,
-    body: input.body,
+    // OS notifications are on screen too, outside the window the overlay masks.
+    body: input.body === undefined ? undefined : forScreen(input.body),
     focusSessionId: input.sessionId ? (storedSessionIdForRuntimeId(input.sessionId) ?? undefined) : undefined,
     icon: input.icon,
     kind: input.kind,
@@ -389,7 +391,7 @@ export function dispatchNativeNotification(input: NativeNotificationInput): bool
     // The app-sounds mute also silences OS notification sounds.
     silent: $hapticsMuted.get() || input.silent,
     tag: input.tag,
-    title
+    title: forScreen(title)
   })
 
   return true

@@ -1621,6 +1621,8 @@ slash:
     description: "コンテキスト/モデルのステータスバーを切り替え"
   timestamps:
     description: "メッセージと /history の [HH:MM] タイムスタンプを切り替え"
+  streamer:
+    description: "配信者モードを切り替え（画面上のメール、IP、請求情報、キーを非表示）"
   diff:
     description: "作業ディレクトリの git 変更を表示"
   verbose:
@@ -3169,6 +3171,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "メッセージのタイムスタンプ"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "配信者モード"
     update:
       managed_action: "Hermes Agent を更新"
       choice_update: "今すぐ更新"

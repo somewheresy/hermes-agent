@@ -1221,6 +1221,9 @@ export const frOverrides = {
       resumeLastSessionTitle: 'Rouvrir la dernière conversation au lancement',
       resumeLastSessionDesc:
         "Lorsque cette option est activée, l'application rouvre votre conversation la plus récente après un démarrage à froid. Désactivez-la pour toujours commencer par une nouvelle conversation.",
+      streamerModeTitle: "Mode streamer",
+      streamerModeDesc:
+        "Masque les e-mails, adresses IP, la facturation, les connexions et les clés partout où ils apparaissent, y compris les clés collées dans le chat. Affichage uniquement : Hermes voit toujours les vraies valeurs.",
       product: 'Produit',
       productDesc: 'Activité des outils lisible avec des résumés concis.',
       technical: 'Technique',
@@ -4249,6 +4252,7 @@ export const frOverrides = {
       '/profile': 'Changer de profil Hermes actif',
       '/personality': 'Définir une personnalité prédéfinie',
       '/timestamps': 'Afficher/masquer les horodatages [HH:MM] sur les messages et /history',
+      '/streamer': 'Mode streamer : masque e-mails, IP, facturation et clés à l\'écran [on|off|status]',
       '/diff': 'Afficher les modifications git dans le répertoire de travail',
       '/yolo': 'Activer/désactiver YOLO — approuver automatiquement les commandes dangereuses',
       '/approvals': 'Afficher ou définir le mode d’approbation persistant des commandes dangereuses',

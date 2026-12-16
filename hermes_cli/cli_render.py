@@ -17,6 +17,7 @@ import threading
 import time
 from contextlib import contextmanager, suppress
 from agent.i18n import t
+from agent.streamer_mask import mask_ansi
 from agent.think_scrubber import THINK_TAG_NAMES
 from hermes_cli.banner import format_banner_version_label
 from rich.console import Console
@@ -652,12 +653,31 @@ def _ansi_with_raw(text: str, raw: str = ""):
 def _pt_print_ansi(text: str, raw: str = "") -> None:
     """``_pt_print(ANSI(text))``, falling back to ``print`` when stdout is not a real console."""
     from cli import _pt_print
+    text = _for_screen(text)
     try:
         _pt_print(_ansi_with_raw(text, raw))
     except Exception:
         # NoConsoleScreenBufferError (Windows) / OSError when stdout is e.g. a worker log file.
         with suppress(Exception):
             print(text + raw)
+
+
+# Streamer Mode (``display.streamer_mode``): when on, every paint is masked by
+# ``agent.streamer_mask`` before it reaches the terminal or the replay history.
+_STREAMER_MODE = False
+
+
+def set_streamer_mode(enabled: bool) -> None:
+    global _STREAMER_MODE
+    _STREAMER_MODE = bool(enabled)
+
+
+def streamer_mode_enabled() -> bool:
+    return _STREAMER_MODE
+
+
+def _for_screen(text: str, *, wrap_width: int | None = None) -> str:
+    return mask_ansi(text, wrap_width=wrap_width) if _STREAMER_MODE else text
 
 
 _HELD_PAINTS: list | None = None
@@ -755,6 +775,7 @@ def _cprint(text: str, *, raw: str = ""):
     history, so a resize replay repaints *text* alone and never crops or re-sends it.
     """
     from cli import _output_history_recording, _pt_print, _pt_print_ansi, _record_output_history
+    text = _for_screen(text)
     recording = _output_history_recording()
     seq = next(_PAINT_SEQ)
 
@@ -907,7 +928,10 @@ class ChatConsole:
         self._buffer.truncate()
         self._inner.width = shutil.get_terminal_size((80, 24)).columns
         self._inner.print(*args, **kwargs)
-        for line in _OSC_ESCAPE_RE.sub("", self._buffer.getvalue()).rstrip("\n").split("\n"):
+        # Mask before splitting: Rich hard-wraps a long token across lines, and each half alone
+        # may no longer look like a credential.
+        rendered = _for_screen(_OSC_ESCAPE_RE.sub("", self._buffer.getvalue()), wrap_width=self._inner.width)
+        for line in rendered.rstrip("\n").split("\n"):
             _cprint(line)
 
     @contextmanager

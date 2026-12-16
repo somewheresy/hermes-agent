@@ -1149,6 +1149,9 @@ export const en: Translations = {
       resumeLastSessionTitle: 'Reopen Last Chat on Launch',
       resumeLastSessionDesc:
         'When enabled, the app reopens your most recent chat on cold start. Turn off to always start with a fresh new chat.',
+      streamerModeTitle: "Streamer Mode",
+      streamerModeDesc:
+        "Hide emails, IP addresses, billing, sign-ins and keys anywhere they appear, including keys pasted into chat. Display only: Hermes still sees the real values.",
       product: 'Product',
       productDesc: 'Human-friendly tool activity with concise summaries.',
       technical: 'Technical',
@@ -3728,6 +3731,7 @@ export const en: Translations = {
       '/profile': 'Switch the active Hermes profile',
       '/personality': 'Set a predefined personality',
       '/timestamps': 'Toggle [HH:MM] timestamps on messages and /history',
+      '/streamer': 'Streamer Mode: hide emails, IPs, billing and keys on screen [on|off|status]',
       '/diff': 'Show git changes in the working directory',
       '/yolo': 'Toggle YOLO — auto-approve dangerous commands',
       '/approvals': 'Show or set the persistent dangerous-command approval mode',

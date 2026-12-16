@@ -204,7 +204,11 @@ function CloudAccountCard({ bridge, entry, publish, snapshot, use }: CloudAccoun
   const scopeRequired = entry.errorCode === SCOPE_REQUIRED
 
   return (
-    <SettingsCard classicClassName="mt-3 rounded-lg border border-border/60 px-3 pb-3" data-account={account.id}>
+    <SettingsCard
+      classicClassName="mt-3 rounded-lg border border-border/60 px-3 pb-3"
+      data-account={account.id}
+      data-streamer-sensitive=""
+    >
       <ListRow
         action={<AccountMenu copy={copy} onRefresh={() => void refresh()} refreshing={refreshing} team={team} />}
         description={[account.label, copy.accountProvider].filter(Boolean).join(' · ')}

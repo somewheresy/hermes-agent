@@ -96,6 +96,7 @@ export type DesktopActionId =
   | 'skin'
   | 'steer'
   | 'stop'
+  | 'streamer'
   | 'timestamps'
   | 'title'
   | 'undo'
@@ -388,6 +389,13 @@ const DESKTOP_COMMAND_SPECS: readonly DesktopCommandSpec[] = [
     description: 'Toggle message timestamps [on|off|status]',
     aliases: ['/ts'],
     surface: action('timestamps'),
+    argumentMode: 'options'
+  },
+  {
+    name: '/streamer',
+    description: 'Streamer Mode: hide emails, IPs, billing and keys on screen [on|off|status]',
+    aliases: ['/stream'],
+    surface: action('streamer'),
     argumentMode: 'options'
   },
   { name: '/palette', description: 'Open the command palette', surface: action('palette') },

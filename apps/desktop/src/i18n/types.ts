@@ -963,6 +963,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       embedsReset: (count: number) => string
       resumeLastSessionTitle: string
       resumeLastSessionDesc: string
+      streamerModeTitle: string
+      streamerModeDesc: string
       product: string
       productDesc: string
       technical: string

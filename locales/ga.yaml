@@ -1621,6 +1621,8 @@ slash:
     description: "Scoránaigh barra stádais an chomhthéacs/na samhla"
   timestamps:
     description: "Scoránaigh stampaí ama [HH:MM] ar theachtaireachtaí agus /history"
+  streamer:
+    description: "Scoránaigh Mód Sruthaithe (folaigh ríomhphoist, IPanna, billeáil agus eochracha ar an scáileán)"
   diff:
     description: "Taispeáin athruithe git san eolaire oibre"
   verbose:
@@ -3169,6 +3171,9 @@ cli:
     timestamps:
       usage: "/timestamps [on|off|status]"
       label: "Stampaí ama teachtaireachtaí"
+    streamer:
+      usage: "/streamer [on|off|status]"
+      label: "Mód Sruthaithe"
     update:
       managed_action: "nuashonraigh Hermes Agent"
       choice_update: "Nuashonraigh Anois"

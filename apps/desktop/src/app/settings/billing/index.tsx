@@ -339,7 +339,7 @@ function BillingSettingsContent({
   // summary cards (background refetches leave `isPending` false, so no flicker).
   if (billingState.isPending) {
     return (
-      <SettingsContent>
+      <SettingsContent sensitive>
         <BillingHeader fixtureName={fixtureName} onFixtureChange={onFixtureChange} />
         <BillingSkeleton />
       </SettingsContent>
@@ -366,7 +366,7 @@ function BillingSettingsContent({
     const showBack = !redesign || isOpenedFromOverview(state)
 
     return (
-      <SettingsContent>
+      <SettingsContent sensitive>
         <BillingHeader fixtureName={fixtureName} onFixtureChange={onFixtureChange} />
         <BillingPlansView
           onBack={showBack ? returnToOverview : undefined}
@@ -379,7 +379,7 @@ function BillingSettingsContent({
 
   if (redesign) {
     return (
-      <SettingsContent>
+      <SettingsContent sensitive>
         <SettingsPageDescription>{pages.intro.account}</SettingsPageDescription>
         <BillingHeader fixtureName={fixtureName} onFixtureChange={onFixtureChange} />
         <RedesignBillingOverview

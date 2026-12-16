@@ -1217,6 +1217,9 @@ export const esOverrides = {
       resumeLastSessionTitle: 'Reabrir el último chat al iniciar',
       resumeLastSessionDesc:
         'Si está activado, la app reabre tu chat más reciente al iniciarse en frío. Desactívalo para empezar siempre con un chat nuevo.',
+      streamerModeTitle: "Modo streamer",
+      streamerModeDesc:
+        "Oculta correos, direcciones IP, facturación, inicios de sesión y claves dondequiera que aparezcan, incluidas las claves pegadas en el chat. Solo afecta a la pantalla: Hermes sigue viendo los valores reales.",
       product: 'Producto',
       productDesc: 'Actividad de herramientas legible con resúmenes concisos.',
       technical: 'Técnico',
@@ -4235,6 +4238,7 @@ export const esOverrides = {
       '/profile': 'Cambiar el perfil activo de Hermes',
       '/personality': 'Establecer una personalidad predefinida',
       '/timestamps': 'Mostrar u ocultar las marcas de tiempo [HH:MM] en los mensajes y /history',
+      '/streamer': 'Modo streamer: oculta correos, IP, facturación y claves en pantalla [on|off|status]',
       '/diff': 'Mostrar los cambios de git en el directorio de trabajo',
       '/yolo': 'Activar o desactivar YOLO: aprobar automáticamente los comandos peligrosos',
       '/approvals': 'Mostrar o establecer el modo persistente de aprobación de comandos peligrosos',
